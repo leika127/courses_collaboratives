@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { requete } from '../../api/client';
+import './compte.css';
 
 const Compte = () => {
   const [profil, setProfil] = useState(null);
@@ -29,28 +30,53 @@ const Compte = () => {
 
   return (
     <>
-      <h1>Mon compte</h1>
+      <header className="compte-entete">
+        {profil && (
+          <span className="compte-avatar" aria-hidden="true">
+            {profil.firstName.charAt(0).toUpperCase()}
+          </span>
+        )}
+        <h1>Mon compte</h1>
+      </header>
 
-      {erreur !== '' && <p role="alert">{erreur}</p>}
-      {chargement && <p>Chargement…</p>}
+      {erreur !== '' && <p className="compte-alerte" role="alert">{erreur}</p>}
+      {chargement && <p className="compte-texte-doux">Chargement…</p>}
 
       {profil && (
-        <section>
-          <p>Prénom : {profil.firstName}</p>
-          <p>Email : {profil.email}</p>
-          <p>Rôle : {profil.role === 'organizer' ? 'Organisateur' : 'Membre'}</p>
-          <p>Famille : {profil.familyName}</p>
+        <section className="compte-carte">
+          <div className="compte-ligne">
+            <span className="compte-etiquette">Prénom</span>
+            <span className="compte-valeur">{profil.firstName}</span>
+          </div>
+          <div className="compte-ligne">
+            <span className="compte-etiquette">Email</span>
+            <span className="compte-valeur">{profil.email}</span>
+          </div>
+          <div className="compte-ligne">
+            <span className="compte-etiquette">Rôle</span>
+            <span className="compte-valeur">
+              {profil.role === 'organizer' ? 'Organisateur' : 'Membre'}
+            </span>
+          </div>
+          <div className="compte-ligne">
+            <span className="compte-etiquette">Famille</span>
+            <span className="compte-valeur">{profil.familyName}</span>
+          </div>
         </section>
       )}
 
       <h2>Mes listes</h2>
-      <ul>
+      <ul className="compte-liste">
         {listes.map((liste) => (
-          <li key={liste.id}>{liste.name}</li>
+          <li key={liste.id} className="compte-liste-item">
+            {liste.name}
+          </li>
         ))}
       </ul>
 
-      <Link to="/utilisateurs">Voir les membres de ma famille</Link>
+      <Link to="/utilisateurs" className="compte-lien">
+        Voir les membres de ma famille
+      </Link>
     </>
   );
 };
