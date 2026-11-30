@@ -1,7 +1,14 @@
-import js from "@eslint/js";
-import globals from "globals";
-import { defineConfig } from "eslint/config";
+//import prettier from 'eslint-config-prettier/flat';
 
-export default defineConfig([
-  { files: ["**/*.{js,mjs,cjs}"], plugins: { js }, extends: ["js/recommended"], languageOptions: { globals: {...globals.browser, ...globals.node} } },
-]);
+export default [
+  {
+    rules: {
+      'no-unused-vars': 'error', // variable déclarée mais jamais utilisée → erreur
+      'no-console': 'warn', // console.log oublié → avertissement (pas bloquant)
+      'no-unreachable': 'error', // code après un return → erreur
+      eqeqeq: ['error', 'always'], // impose === au lieu de ==
+      'prefer-const': 'error', // si une variable n'est jamais réassignée → const
+    },
+  },
+  //prettier, //ajoute prettier dans la config eslint pour éviter les conflits entre les deux
+];
