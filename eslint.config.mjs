@@ -1,21 +1,14 @@
-import js from "@eslint/js";
-import globals from "globals";
-import eslintReact from "@eslint-react/eslint-plugin";
-import { defineConfig } from "eslint/config";
+//import prettier from 'eslint-config-prettier/flat';
 
-export default defineConfig([
+export default [
   {
-    files: ["**/*.{js,mjs,cjs,jsx}"],
-    plugins: { js },
-    extends: ["js/recommended"],
+    rules: {
+      'no-unused-vars': 'error', // variable déclarée mais jamais utilisée → erreur
+      'no-console': 'warn', // console.log oublié → avertissement (pas bloquant)
+      'no-unreachable': 'error', // code après un return → erreur
+      eqeqeq: ['error', 'always'], // impose === au lieu de ==
+      'prefer-const': 'error', // si une variable n'est jamais réassignée → const
+    },
   },
-  {
-    files: ["frontend/**/*.{js,jsx}"],
-    languageOptions: { globals: globals.browser },
-  },
-  {
-    files: ["backend/**/*.js"],
-    languageOptions: { globals: globals.node },
-  },
-  eslintReact.configs.recommended,
-]);
+  //prettier, //ajoute prettier dans la config eslint pour éviter les conflits entre les deux
+];
