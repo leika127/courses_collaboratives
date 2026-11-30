@@ -5,13 +5,16 @@
   "scripts": {
     "dev:backend": "npm run start:dev --prefix backend",
     "dev:frontend": "npm run dev --prefix frontend",
-    "dev": "concurrently -n \"backend,frontend\" \"npm run dev:backend\" \"npm run dev:frontend\""
+    "dev": "concurrently -n \"backend,frontend\" \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "lint": "eslint .",
+    "test": "echo \"Pas encore de tests\""
   },
   "devDependencies": {
+    "@eslint-react/eslint-plugin": "^5.30.7",
     "@eslint/js": "^10.0.1",
     "concurrently": "^9.1.0",
-    "eslint": "^10.11.0",
-    "globals": "^17.13.0"
+    "eslint": "^10.16.0",
+    "globals": "^17.14.0"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
