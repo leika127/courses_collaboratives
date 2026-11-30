@@ -11,7 +11,7 @@ const sendError = (res, erreur) => {
   if (erreur.status) {
     return res.status(erreur.status).json({ error: erreur.message });
   }
-  console.error(erreur);
+  //console.error(erreur);
   return res.status(500).json({ error: 'Erreur serveur' });
 };
 
