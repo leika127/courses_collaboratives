@@ -1,0 +1,100 @@
+/* ---------- En-tête de la page ---------- */
+.compte-entete {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.compte-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--sur-accent);
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.compte-texte-doux {
+  margin: 0;
+  color: var(--gris);
+  font-size: 16px;
+}
+
+.compte-alerte {
+  margin: 0;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--alerte-fond);
+  color: var(--alerte-texte);
+  font-size: 16px;
+}
+
+/* ---------- Carte des informations ---------- */
+.compte-carte {
+  padding: 8px 20px;
+  border-radius: 28px;
+  background: var(--blanc);
+  box-shadow: var(--ombre);
+}
+
+.compte-ligne {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0;
+  border-top: 1px solid var(--filet);
+}
+
+.compte-ligne:first-child {
+  border-top: none;
+}
+
+.compte-etiquette {
+  color: var(--gris);
+  font-size: 16px;
+}
+
+.compte-valeur {
+  font-weight: 500;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Listes ---------- */
+.compte-liste {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.compte-liste-item {
+  padding: 16px 20px;
+  border-radius: 24px;
+  background: var(--blanc);
+  box-shadow: var(--ombre);
+  font-weight: 500;
+}
+
+/* ---------- Lien en forme de bouton ---------- */
+.compte-lien {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 0 24px;
+  border-radius: var(--pilule);
+  background: var(--accent);
+  box-shadow: var(--ombre-bouton);
+  color: var(--sur-accent);
+  font-weight: 700;
+  text-decoration: none;
+}
