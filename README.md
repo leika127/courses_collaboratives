@@ -15,9 +15,10 @@ Projet réalisé à Ada Tech School dans le cadre du projet Lovelace Factory.
 6. [Scripts disponibles](#scripts-disponibles)
 7. [Dépendances du projet](#dépendances-du-projet)
 8. [Structure du projet](#structure-du-projet)
-9. [Dépannage](#dépannage)
-10. [Contribuer](#contribuer)
-11. [Équipe](#équipe)
+9. [Intégration continue (CI)](#intégration-continue-ci)
+10. [Dépannage](#dépannage)
+11. [Contribuer](#contribuer)
+12. [Équipe](#équipe)
 
 ---
 
@@ -25,12 +26,11 @@ Projet réalisé à Ada Tech School dans le cadre du projet Lovelace Factory.
 
 ### Problématique
 
-Les familles doivent gérer les courses tout en gérant le budjet qui leur est attribué. Très souvent, les courses sont notées sur papier et sont oubliées ou perdues. Les personnes doivent donc se rappeler cedont ils ont besoin.
+Les familles doivent gérer les courses tout en gérant le budget qui leur est attribué. Très souvent, les courses sont notées sur papier et sont oubliées ou perdues. Les personnes doivent donc se rappeler ce dont elles ont besoin.
 
 ### Cible prioritaire
 
-cette appli ciblera les familles mais principalement la personne du foyer qui fera les courses (les parents / colocataires)
-
+Cette appli ciblera les familles, mais principalement la personne du foyer qui fera les courses (les parents / colocataires).
 
 ### Périmètre de la V1
 
@@ -51,6 +51,7 @@ cette appli ciblera les familles mais principalement la personne du foyer qui fe
 | Backend | Node.js + Express |
 | Base de données | PostgreSQL 18 (via Docker) |
 | Qualité du code | ESLint |
+| Intégration continue | GitHub Actions (lint + test à chaque PR) |
 
 Le choix de cette stack est justifié dans les ADR : voir le dossier `docs/adr/`.
 
@@ -182,7 +183,7 @@ Pour tester l'application, cliquez sur **« Créer un compte »** depuis la page
 
 ```bash
 cd backend
-docker compose down 
+docker compose down
 cd ..
 ```
 
@@ -197,6 +198,10 @@ cd ..
 | `npm run dev` | Lance backend et frontend en même temps |
 | `npm run dev:backend` | Lance uniquement le backend |
 | `npm run dev:frontend` | Lance uniquement le frontend |
+| `npm run lint` | Vérifie tout le code (backend + frontend) avec ESLint |
+| `npm run test` | Lance les tests  |
+
+> `npm run lint` et `npm run test` sont aussi exécutés automatiquement par le CI (voir [Intégration continue](#intégration-continue-ci)). Lancez-les en local avant de pousser.
 
 ### Backend (`backend/`)
 
@@ -225,7 +230,7 @@ Ces dépendances sont installées automatiquement par `npm install` (étape 2). 
 | Paquet | Type | Rôle |
 |---|---|---|
 | `concurrently` | développement | Lancer backend et frontend avec une seule commande |
-| `eslint`, `@eslint/js`, `globals` | développement | Vérifier la qualité du code |
+| `eslint`, `@eslint/js`, `globals`, `@eslint-react/eslint-plugin` | développement | Vérifier la qualité du code (backend et frontend) |
 
 ### Backend
 
@@ -270,6 +275,9 @@ npm install --save-dev nodemon concurrently
 
 ```
 courses_collaboratives/
+├── .github/
+│   └── workflows/
+│       └── ci.yml              # CI : lint + test sur chaque PR et push vers main
 ├── backend/
 │   ├── src/
 │   │   ├── routes/             # Aiguillage : URL + méthode → contrôleur
@@ -310,10 +318,53 @@ courses_collaboratives/
 │   ├── seed.sql                # Données de test
 │   └── tests/                  # Tests des contraintes SQL
 ├── .gitignore
-├── eslint.config.mjs           # Configuration ESLint (racine)
-├── package.json                # Scripts globaux (concurrently)
+├── eslint.config.mjs           # Configuration ESLint (racine) : Node pour backend/, navigateur pour frontend/
+├── package.json                # Scripts globaux (dev, lint, test)
 └── README.md
 ```
+
+---
+
+## Intégration continue (CI)
+
+Un workflow GitHub Actions (`.github/workflows/ci.yml`) se lance automatiquement sur **chaque pull request** et sur **chaque push vers `main`**. Il exécute, dans l'ordre :
+
+1. récupération du code (`checkout`) ;
+2. installation de Node.js 20 avec cache npm ;
+3. `npm ci` (installation des dépendances de la racine) ;
+4. `npm run lint` ;
+5. `npm run test`.
+
+Le résultat apparaît en bas de la pull request et dans l'onglet **Actions** du dépôt. Une croix rouge signifie qu'une étape a échoué : cliquer dessus pour lire le détail.
+
+### Avant de pousser
+
+Lancez les mêmes commandes en local, depuis la racine, pour éviter une PR en échec :
+
+```bash
+npm run lint
+npm run test
+```
+
+### Configuration ESLint
+
+Le lint de la racine (`eslint.config.mjs`) couvre tout le dépôt, avec des variables globales différentes selon le dossier :
+
+| Dossier | Environnement | Variables globales reconnues |
+|---|---|---|
+| `backend/` | Node.js | `process`, `__dirname`… |
+| `frontend/` | Navigateur (React) | `window`, `document`… |
+
+Le middleware d'erreurs Express (`backend/src/middlewares/errors.js`) doit garder ses 4 paramètres `(err, req, res, next)` pour qu'Express le reconnaisse comme gestionnaire d'erreurs. Le paramètre `next` n'étant pas utilisé, la règle `no-unused-vars` est désactivée sur cette ligne avec un commentaire `eslint-disable-next-line`.
+
+### Limites actuelles
+
+- `npm run test` est un script provisoire (il affiche un message et ne teste rien). Les tests SQL du dossier `sql/tests/` ne sont pas encore branchés au CI.
+- Le CI n'installe que les dépendances de la racine : il ne lance ni le backend, ni le frontend, ni la base de données.
+
+### Protéger les branches
+
+Dans **Settings → Branches** (ou **Rules → Rulesets**) du dépôt, activer **Require status checks to pass before merging** et sélectionner le job `lint-and-test` : une PR ne peut alors plus être fusionnée si le CI échoue.
 
 ---
 
@@ -327,6 +378,9 @@ courses_collaboratives/
 | `Cannot find module …` | Relancer `npm install` dans le dossier concerné (racine, backend ou frontend) |
 | Erreur 500 avec `relation "…" does not exist` ou `column … does not exist` | La base date d'avant un changement du schéma SQL : la recréer avec `docker compose down -v` puis `docker compose up -d` (dans `backend`, efface les données) |
 | « Failed to fetch » dans le navigateur | Le backend n'est pas lancé, ou le frontend tourne sur un autre port que 5173 (bloqué par CORS) : fermer les anciens terminaux et relancer `npm run dev` |
+| `npm run lint` : `Missing script: "lint"` | Vérifier que vous êtes bien à la racine du projet (là où se trouve le `package.json` avec `concurrently`) |
+| `npm run lint` : `'process' is not defined` | Le fichier est en dehors de `backend/` ou `frontend/` : vérifier les dossiers ciblés dans `eslint.config.mjs` |
+| Le CI échoue sur GitHub alors que tout passe en local | Vérifier que `package-lock.json` est bien commité et que `npm ci` passe en local ; lire le log de l'étape en rouge dans l'onglet **Actions** |
 
 ---
 
@@ -338,9 +392,9 @@ En résumé :
 
 - `main` : version stable, protégée.
 - `dev` : branche de travail commune, protégée.
-- Chaque tâche se fait sur une sous-branche créée depuis `dev` (`feat/…`, `fix/…`, `docs/…`, `chore/…`).
-- Toute modification passe par une **pull request vers `dev`**, relue et approuvée par un autre membre de l'équipe.
-- Les messages de commit suivent la convention [Conventional Commits](https://www.conventionalcommits.org/fr/) (`feat:`, `fix:`, `docs:`, `chore:`…).
+- Chaque tâche se fait sur une sous-branche créée depuis `dev` (`feat/…`, `fix/…`, `docs/…`, `chore/…`, `ci/…`).
+- Toute modification passe par une **pull request vers `dev`**, relue et approuvée par un autre membre de l'équipe. Le CI doit être **au vert** avant la fusion.
+- Les messages de commit suivent la convention [Conventional Commits](https://www.conventionalcommits.org/fr/) (`feat:`, `fix:`, `docs:`, `chore:`, `ci:`…).
 
 ---
 
