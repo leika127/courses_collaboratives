@@ -5,7 +5,15 @@ import { requete } from '../api/client'
 import { iconeArticle } from '../iconesRayons'
 
 function ListeCourses() {
-  const { articles: course, erreurApi, modifierArticle, supprimerArticle, ajouterArticle } = useListe()
+  const {
+    articles: course,
+    erreurApi,
+    courseTerminee,
+    fermerMessageFin,
+    modifierArticle,
+    supprimerArticle,
+    ajouterArticle,
+  } = useListe()
   const [recherche, setRecherche] = useState('')
   const [catalogue, setCatalogue] = useState([])
 
@@ -89,6 +97,22 @@ function ListeCourses() {
           <div className="barre-remplie" style={{ width: `${pourcentage}%` }} />
         </div>
       </header>
+
+      {/* Message de fin : le dernier article vient d'être pris */}
+      {courseTerminee && (
+        <div className="bandeau-succes" role="status">
+          <span>🎉 Courses terminées ! Elles sont dans l’historique.</span>
+          <Link to="/historique" className="lien-discret">Voir</Link>
+          <button
+            type="button"
+            className="btn-supprimer"
+            onClick={fermerMessageFin}
+            aria-label="Fermer le message"
+          >
+            ✕
+          </button>
+        </div>
+      )}
 
       {erreurApi && (
         <div className="alerte">

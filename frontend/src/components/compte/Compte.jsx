@@ -67,12 +67,17 @@ const Compte = () => {
 
       <h2>Mes listes</h2>
       <ul className="compte-liste">
-        {listes.map((liste) => (
+        {/* Seulement les listes en cours : les listes terminées sont dans l'historique */}
+        {listes.filter((liste) => !liste.termineeLe).map((liste) => (
           <li key={liste.id} className="compte-liste-item">
             {liste.name}
           </li>
         ))}
       </ul>
+
+      <Link to="/historique" className="compte-lien">
+        Voir l’historique de mes courses
+      </Link>
 
       <Link to="/utilisateurs" className="compte-lien">
         Voir les membres de ma famille

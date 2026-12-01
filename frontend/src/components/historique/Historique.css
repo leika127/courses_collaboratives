@@ -1,0 +1,76 @@
+/* Styles de la page Historique (US 06) */
+
+/* Message « Courses terminées ! » sur la page Ma liste */
+.bandeau-succes {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px 14px 20px;
+  border-radius: 24px;
+  background: var(--tuile-1);
+  font-weight: 500;
+}
+
+.bandeau-succes span {
+  flex: 1;
+}
+
+/* Liste des courses terminées */
+.historique-liste {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.course-terminee {
+  border-radius: 24px;
+  background: var(--blanc);
+  box-shadow: var(--ombre);
+}
+
+.course-terminee summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.course-terminee summary::-webkit-details-marker {
+  display: none;
+}
+
+.course-infos {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.course-fleche {
+  font-size: 22px;
+  transition: transform 0.2s;
+}
+
+.course-terminee[open] .course-fleche {
+  transform: rotate(180deg);
+}
+
+.course-articles {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0 18px 16px;
+  list-style: none;
+}
+
+.course-articles li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: var(--fond-page);
+}

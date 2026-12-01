@@ -9,13 +9,16 @@ export function ListeProvider({ children }) {
   const [listeId, setListeId] = useState(null)
   const [articles, setArticles] = useState([])
   const [erreurApi, setErreurApi] = useState(null)
+  // Vrai juste après avoir pris le dernier article : les courses viennent d'être terminées
+  const [courseTerminee, setCourseTerminee] = useState(false)
 
   const charger = useCallback(async () => {
     try {
-      // La liste de la famille connectée (plus la liste n°1 écrite en dur)
+      // La liste EN COURS de la famille connectée (les listes terminées sont dans l'historique)
       const listes = await requete('/api/listes')
-      if (listes.length === 0) return
-      const id = listes[0].id
+      const enCours = listes.find((liste) => !liste.termineeLe)
+      if (!enCours) return
+      const id = enCours.id
       const data = await requete(`/api/listes/${id}/articles`)
       setListeId(id)
       setArticles(data.map((item) => ({ ...item, achete: Boolean(item.achete) })))
@@ -35,10 +38,15 @@ export function ListeProvider({ children }) {
   const modifierArticle = async (id, changes) => {
     setArticles((prev) => prev.map((a) => (a.id === id ? { ...a, ...changes } : a)))
     try {
-      await requete(`/api/listes/${listeId}/articles/${id}`, {
+      const reponse = await requete(`/api/listes/${listeId}/articles/${id}`, {
         method: 'PATCH',
         body: JSON.stringify(changes),
       })
+      // Dernier article pris : la liste part dans l'historique, on charge la nouvelle liste vide
+      if (reponse?.listeTerminee) {
+        setCourseTerminee(true)
+        await charger()
+      }
     } catch (error) {
       setErreurApi(error.message)
       charger() // en cas d'échec, on resynchronise avec le serveur
@@ -69,7 +77,16 @@ export function ListeProvider({ children }) {
 
   return (
     <ListeContext.Provider
-      value={{ articles: utilisateur ? articles : [], erreurApi, modifierArticle, supprimerArticle, ajouterArticle, recharger: charger }}
+      value={{
+        articles: utilisateur ? articles : [],
+        erreurApi,
+        courseTerminee,
+        fermerMessageFin: () => setCourseTerminee(false),
+        modifierArticle,
+        supprimerArticle,
+        ajouterArticle,
+        recharger: charger,
+      }}
     >
       {children}
     </ListeContext.Provider>
