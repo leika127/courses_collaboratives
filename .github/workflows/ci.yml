@@ -51,4 +51,3 @@ jobs:
         run: |
           test -n "$JWT_SECRET" && echo "JWT_SECRET est défini (${#JWT_SECRET} caractères)"
           test -n "$DATABASE_URL" && echo "DATABASE_URL est défini"
-          echo "Valeur affichée si on essaie de la montrer : $JWT_SECRET"
