@@ -9,6 +9,7 @@ import RegisterForm from './components/RegisterForm'
 import RouteProtegee from './components/RouteProtegee'
 import Utilisateurs from './components/compte/Utilisateurs'
 import Compte from './components/compte/Compte';
+import Historique from './components/historique/Historique'
 import Connexion from './pages/Connexion'
 import EnteteAuth from './components/EnteteAuth'
 
@@ -29,6 +30,7 @@ function App() {
           <Route path="/rayons" element={<RouteProtegee><Rayons /></RouteProtegee>} />
           <Route path="/rayons/:id" element={<RouteProtegee><RayonDetail /></RouteProtegee>} />
           <Route path="/utilisateurs" element={<RouteProtegee><Utilisateurs /></RouteProtegee>} />
+          <Route path="/historique" element={<RouteProtegee><Historique /></RouteProtegee>} />
           <Route path="/compte" element={<RouteProtegee><Compte /></RouteProtegee>} />
         </Routes>
       </main>
