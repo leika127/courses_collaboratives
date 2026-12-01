@@ -4,10 +4,40 @@ export const listeModel = {
   // Toutes les listes d'une famille (la plus ancienne en premier)
   async trouverParFamille(familyId) {
     const { rows } = await pool.query(
-      'SELECT id, name, date_created AS "dateCreated" FROM List WHERE family_id = $1 ORDER BY id',
+      `SELECT id, name, date_created AS "dateCreated", completed_at AS "termineeLe"
+       FROM List WHERE family_id = $1 ORDER BY id`,
       [familyId],
     );
     return rows;
+  },
+
+  // Historique : les courses terminées de la famille, la plus récente en premier
+  async trouverHistorique(familyId) {
+    const { rows } = await pool.query(
+      `SELECT l.id, l.date_created AS "dateCreated", l.completed_at AS "termineeLe",
+              COUNT(li.id)::int AS "nbArticles"
+       FROM List l
+       LEFT JOIN List_item li ON li.list_id = l.id
+       WHERE l.family_id = $1 AND l.completed_at IS NOT NULL
+       GROUP BY l.id
+       ORDER BY l.completed_at DESC`,
+      [familyId],
+    );
+    return rows;
+  },
+
+  // Termine la liste SI elle contient des articles et qu'ils sont tous pris.
+  // Renvoie true si elle vient d'être terminée, false sinon.
+  async terminerSiComplete(listId, db = pool) {
+    const { rowCount } = await db.query(
+      `UPDATE List SET completed_at = NOW()
+       WHERE id = $1
+         AND completed_at IS NULL
+         AND EXISTS (SELECT 1 FROM List_item WHERE list_id = $1)
+         AND NOT EXISTS (SELECT 1 FROM List_item WHERE list_id = $1 AND is_checked = FALSE)`,
+      [listId],
+    );
+    return rowCount > 0;
   },
 
   // Crée une liste pour une famille
@@ -22,7 +52,7 @@ export const listeModel = {
 
   async trouverParId(id) {
     const { rows } = await pool.query(
-      'SELECT id, name, family_id AS "familyId" FROM List WHERE id = $1',
+      'SELECT id, name, family_id AS "familyId", completed_at AS "termineeLe" FROM List WHERE id = $1',
       [id],
     );
     return rows[0] ?? null;
@@ -59,6 +89,14 @@ export const listeModel = {
     );
     return rowCount > 0;
   },
+  // Supprime une liste (ses articles partent avec elle : ON DELETE CASCADE)
+  async supprimerListe(listId) {
+    const { rowCount } = await pool.query('DELETE FROM List WHERE id = $1', [
+      listId,
+    ]);
+    return rowCount > 0;
+  },
+
   async trouverItemParId(id) {
     const { rows } = await pool.query('SELECT id FROM Item WHERE id = $1', [
       id,

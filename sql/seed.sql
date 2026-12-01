@@ -127,3 +127,24 @@ FROM (VALUES
   ('Piles AA', 1, false)
 ) AS v(name, quantity, is_checked)
 JOIN Item i ON i.name = v.name;
+
+-- 7. Historique : deux courses déjà terminées (tous les articles sont pris)
+INSERT INTO List (name, family_id, date_created, completed_at) VALUES
+  ('Ma liste', 1, '2026-11-08 09:30', '2026-11-08 18:10'),
+  ('Ma liste', 1, '2026-11-15 10:00', '2026-11-15 17:45');
+
+INSERT INTO List_item (list_id, item_id, quantity, is_checked)
+SELECT l.id, i.id, v.quantity, TRUE
+FROM (VALUES
+  ('2026-11-08 18:10', 'Pommes', 4),
+  ('2026-11-08 18:10', 'Lait demi-écrémé', 2),
+  ('2026-11-08 18:10', 'Baguette de tradition', 2),
+  ('2026-11-08 18:10', 'Pâtes penne', 2),
+  ('2026-11-15 17:45', 'Bananes', 6),
+  ('2026-11-15 17:45', 'Steak haché', 2),
+  ('2026-11-15 17:45', 'Café moulu', 1),
+  ('2026-11-15 17:45', 'Jus d''orange', 2),
+  ('2026-11-15 17:45', 'Dentifrice', 1)
+) AS v(terminee_le, name, quantity)
+JOIN List l ON l.family_id = 1 AND l.completed_at = v.terminee_le::timestamptz
+JOIN Item i ON i.name = v.name;

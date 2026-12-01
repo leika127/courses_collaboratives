@@ -26,6 +26,34 @@ export const listeController = {
     }
   },
 
+  // GET /api/listes/historique : les courses terminées de la famille
+  async getHistorique(req, res) {
+    try {
+      const historique = await listeService.recupererHistorique(req.utilisateur.familyId);
+      return res.status(200).json(historique);
+    } catch (erreur) {
+      return sendError(res, erreur);
+    }
+  },
+
+  // DELETE /api/listes/:id : supprime des courses terminées de l'historique
+  async deleteListe(req, res) {
+    try {
+      const listId = Number(req.params.id);
+      if (!isValidId(listId)) {
+        return res.status(422).json({ error: "Format d'ID invalide" });
+      }
+
+      await listeService.supprimerCourseTerminee(
+        listId,
+        req.utilisateur.familyId,
+      );
+      return res.status(204).send();
+    } catch (erreur) {
+      return sendError(res, erreur);
+    }
+  },
+
   async getArticles(req, res) {
     try {
       const listId = Number(req.params.id);

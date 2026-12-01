@@ -261,6 +261,109 @@
         "operationId": "listesDeMaFamille"
       }
     },
+    "/listes/historique": {
+      "get": {
+        "tags": [
+          "Listes"
+        ],
+        "summary": "Historique des courses terminées",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "description": "Renvoie les courses terminées de la famille (tous les articles pris), de la plus récente à la plus ancienne. Pour voir les articles d'une course, utiliser GET /listes/{id}/articles.",
+        "responses": {
+          "200": {
+            "description": "Courses terminées",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CourseTerminee"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/NonConnecte"
+          },
+          "500": {
+            "$ref": "#/components/responses/ErreurServeur"
+          }
+        },
+        "operationId": "historiqueDesCourses"
+      }
+    },
+    "/listes/{id}": {
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          },
+          "example": 3
+        }
+      ],
+      "delete": {
+        "tags": [
+          "Listes"
+        ],
+        "summary": "Supprimer des courses terminées de l'historique",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "description": "Supprime une liste terminée de la famille, avec tous ses articles. La liste en cours ne peut pas être supprimée.",
+        "responses": {
+          "204": {
+            "description": "Courses supprimées"
+          },
+          "401": {
+            "$ref": "#/components/responses/NonConnecte"
+          },
+          "403": {
+            "description": "La liste appartient à une autre famille",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erreur"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Liste introuvable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erreur"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "La liste est en cours : seules les courses terminées se suppriment",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erreur"
+                }
+              }
+            }
+          },
+          "500": {
+            "$ref": "#/components/responses/ErreurServeur"
+          }
+        },
+        "operationId": "supprimerCourseTerminee"
+      }
+    },
     "/listes/{id}/articles": {
       "parameters": [
         {
@@ -427,6 +530,16 @@
           },
           "500": {
             "$ref": "#/components/responses/ErreurServeur"
+          },
+          "409": {
+            "description": "Ces courses sont terminées : la liste est en lecture seule",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erreur"
+                }
+              }
+            }
           }
         },
         "operationId": "ajouterArticle"
@@ -535,6 +648,16 @@
           },
           "500": {
             "$ref": "#/components/responses/ErreurServeur"
+          },
+          "409": {
+            "description": "Ces courses sont terminées : la liste est en lecture seule",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erreur"
+                }
+              }
+            }
           }
         },
         "operationId": "modifierArticle"
@@ -597,6 +720,16 @@
           },
           "500": {
             "$ref": "#/components/responses/ErreurServeur"
+          },
+          "409": {
+            "description": "Ces courses sont terminées : la liste est en lecture seule",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erreur"
+                }
+              }
+            }
           }
         },
         "operationId": "supprimerArticle"
@@ -842,6 +975,12 @@
           "dateCreated": {
             "type": "string",
             "format": "date-time"
+          },
+          "termineeLe": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "description": "Date de fin des courses. null = liste en cours."
           }
         }
       },
@@ -882,6 +1021,11 @@
           "quantity": {
             "type": "integer",
             "example": 1
+          },
+          "listeTerminee": {
+            "type": "boolean",
+            "description": "true si cet article était le dernier : la liste est passée dans l'historique et une nouvelle liste vide a été créée.",
+            "example": false
           }
         }
       },
@@ -968,6 +1112,27 @@
                 }
               }
             }
+          }
+        }
+      },
+      "CourseTerminee": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "example": 3
+          },
+          "dateCreated": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "termineeLe": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "nbArticles": {
+            "type": "integer",
+            "example": 9
           }
         }
       }
