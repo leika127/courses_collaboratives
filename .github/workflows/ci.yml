@@ -3,7 +3,7 @@ name: CI
 on:
   push:
     branches: ["main"]
-  pull_request: 
+  pull_request:
     branches: ["**"]
 
 jobs:
@@ -26,4 +26,28 @@ jobs:
         run: npm run lint
 
       #- name: Test
-       # run: npm test
+      # run: npm test
+
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_PASSWORD: test
+          POSTGRES_DB: courses_collaboratives_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+
+
+  verifier-secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Vérifier que les secrets sont injectés
+        env:
+          JWT_SECRET: ${{ secrets.JWT_SECRET_TEST }}
+          DATABASE_URL: ${{ secrets.DATABASE_URL_TEST }}
+        run: |
+          test -n "$JWT_SECRET" && echo "JWT_SECRET est défini (${#JWT_SECRET} caractères)"
+          test -n "$DATABASE_URL" && echo "DATABASE_URL est défini"
