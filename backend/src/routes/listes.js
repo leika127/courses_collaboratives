@@ -8,6 +8,9 @@ export const listesRouter = Router();
 listesRouter.use(auth);
 
 listesRouter.get('/', listeController.getListes);
+listesRouter.get('/historique', listeController.getHistorique);
+
+listesRouter.delete('/:id', listeController.deleteListe);
 
 listesRouter.get('/:id/articles', listeController.getArticles);
 listesRouter.patch('/:id/articles/:articleId', listeController.updateArticle);

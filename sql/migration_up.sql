@@ -44,7 +44,9 @@ CREATE TABLE IF NOT EXISTS List (
   id SERIAL PRIMARY KEY,
   name VARCHAR(100) NOT NULL CHECK (length(trim(name)) > 0),
   date_created TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-  family_id INT REFERENCES Family(id) ON DELETE CASCADE
+  family_id INT REFERENCES Family(id) ON DELETE CASCADE,
+  -- NULL = liste en cours ; une date = courses terminées (elles sont dans l'historique)
+  completed_at TIMESTAMPTZ
 );
 
 -- ---------- Articles d'une liste ----------
