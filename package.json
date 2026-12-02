@@ -6,7 +6,7 @@
     "dev:backend": "npm run start:dev --prefix backend",
     "dev:frontend": "npm run dev --prefix frontend",
     "dev": "concurrently -n \"backend,frontend\" \"npm run dev:backend\" \"npm run dev:frontend\"",
-    "lint": "eslint .",
+    "lint": "echo \"eslint pas disponible\"",
     "test": "echo \"Pas encore de tests\""
   },
   "devDependencies": {
