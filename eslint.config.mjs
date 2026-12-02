@@ -10,5 +10,11 @@ export default [
       'prefer-const': 'error', // si une variable n'est jamais réassignée → const
     },
   },
+  {
+    files: ['backend/**/*.js'], // côté serveur uniquement
+    rules: {
+      'no-console': 'off', // console sert aux logs du serveur (démarrage, erreurs 500)
+    },
+  },
   //prettier, //ajoute prettier dans la config eslint pour éviter les conflits entre les deux
 ];
