@@ -10,8 +10,6 @@
     "test": "echo \"Pas encore de tests\""
   },
   "devDependencies": {
-    "concurrently": "^9.1.0"
-  },
-  "dependencies": {
+    "concurrently": "^10.1.0"
   }
 }
