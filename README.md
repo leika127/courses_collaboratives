@@ -63,13 +63,13 @@ Installer ces outils avant de commencer :
 
 | Outil | Version minimale | Version testée | Vérifier l'installation |
 |---|---|---|---|
-| [Node.js](https://nodejs.org/) | 20.19, 22.13 ou 24 et plus | 26.10.0 | `node -v` |
+| [Node.js](https://nodejs.org/) | 22.13 ou 24 et plus | 26.10.0 | `node -v` |
 | npm (fourni avec Node.js) | 10 | 11.19.1 | `npm -v` |
 | [Git](https://git-scm.com/) | 2.40 | 2.56.1 | `git --version` |
 | [Docker Desktop](https://www.docker.com/products/docker-desktop/) | Docker 24 + Compose v2 | Docker 29.9.3, Compose v5.7.0 | `docker --version` et `docker compose version` |
 | PostgreSQL | 18 (image Docker `postgres:18`) | 18 | aucune installation : fourni par Docker |
 
-> Le minimum de Node.js vient des dépendances du projet (ESLint 10 et Vite 8).
+> Le minimum de Node.js vient des dépendances du projet (concurrently 10, ESLint 10 et Vite 8).
 > Python n'est pas nécessaire.
 
 Docker Desktop doit être **lancé** (icône active) avant de démarrer la base de données.
@@ -330,7 +330,7 @@ courses_collaboratives/
 Un workflow GitHub Actions (`.github/workflows/ci.yml`) se lance automatiquement sur **chaque pull request** et sur **chaque push vers `main`**. Il exécute, dans l'ordre :
 
 1. récupération du code (`checkout`) ;
-2. installation de Node.js 20 avec cache npm ;
+2. installation de Node.js 24 avec cache npm ;
 3. `npm ci` (installation des dépendances de la racine) ;
 4. `npm run lint` ;
 5. `npm run test`.
