@@ -51,6 +51,17 @@ Nous vous tiendrons informé·e de l'avancement et pouvons vous citer dans la co
 - **Dépendances** vérifiées avec `npm audit`.
 - **Intégration continue** : ESLint à chaque pull request.
 
+## Rotation des secrets
+
+`JWT_SECRET` est renouvelé **tous les 90 jours** en production, et immédiatement en cas de fuite suspectée.
+
+Procédure :
+1. Générer : `node -e "console.log(require('crypto').randomBytes(64).toString('hex'))"`
+2. Remplacer dans `backend/.env` et dans les secrets GitHub Actions.
+3. Redémarrer le backend.
+    **Toute rotation invalide immédiatement tous les jetons existants : les utilisateurs connectés doivent se reconnecter**
+
+
 ## État des dépendances
 
 Relevé du 07/12/2026 (`npm audit` et `npm outdated` dans chaque dossier).
