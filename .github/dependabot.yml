@@ -1,0 +1,58 @@
+# Dependabot : GitHub vérifie chaque semaine si nos dépendances ont des mises à jour
+# et ouvre automatiquement une pull request vers dev pour chacune.
+# La CI vérifie la PR, l'équipe la relit puis la merge (ou la ferme).
+version: 2
+
+updates:
+  # ---------- Racine (concurrently) ----------
+  - package-ecosystem: npm
+    directory: /
+    target-branch: dev # nos PR vont vers dev (la branche par défaut est main)
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: chore # respecte nos Conventional Commits (ADR 0002)
+    groups:
+      # les petites mises à jour (correctifs, mineures) dans une seule PR
+      mises-a-jour-mineures:
+        update-types: [minor, patch]
+
+  # ---------- Back-end ----------
+  - package-ecosystem: npm
+    directory: /backend
+    target-branch: dev
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: chore
+    groups:
+      mises-a-jour-mineures:
+        update-types: [minor, patch]
+
+  # ---------- Front-end ----------
+  - package-ecosystem: npm
+    directory: /frontend
+    target-branch: dev
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: chore
+    groups:
+      mises-a-jour-mineures:
+        update-types: [minor, patch]
+
+  # ---------- Actions de la CI (checkout, setup-node…) ----------
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: dev
+    schedule:
+      interval: weekly
+      day: monday
+    commit-message:
+      prefix: chore
