@@ -16,9 +16,10 @@ Projet réalisé à Ada Tech School dans le cadre du projet Lovelace Factory.
 7. [Dépendances du projet](#dépendances-du-projet)
 8. [Structure du projet](#structure-du-projet)
 9. [Intégration continue (CI)](#intégration-continue-ci)
-10. [Dépannage](#dépannage)
-11. [Contribuer](#contribuer)
-12. [Équipe](#équipe)
+10. [Gestion des secrets](#gestion-des-secrets)
+11. [Dépannage](#dépannage)
+12. [Contribuer](#contribuer)
+13. [Équipe](#équipe)
 
 ---
 
@@ -365,6 +366,36 @@ Le middleware d'erreurs Express (`backend/src/middlewares/errors.js`) doit garde
 ### Protéger les branches
 
 Dans **Settings → Branches** (ou **Rules → Rulesets**) du dépôt, activer **Require status checks to pass before merging** et sélectionner le job `lint-and-test` : une PR ne peut alors plus être fusionnée si le CI échoue.
+
+---
+
+## Gestion des secrets
+
+Les secrets (mots de passe, clé JWT) ne sont **jamais** écrits dans le code ni commités. Ils vivent dans `backend/.env` (ignoré par Git) et, pour le CI, dans les secrets GitHub (`Settings → Secrets and variables → Actions`). Chaque personne de l'équipe génère ses propres secrets pour sa base locale : on ne les échange pas.
+
+| Secret | Où il est stocké | Comment le générer |
+|---|---|---|
+| `JWT_SECRET` | `backend/.env` ; secret GitHub `JWT_SECRET_TEST` pour le CI | `node -e "console.log(require('crypto').randomBytes(64).toString('hex'))"` |
+| `DB_PASSWORD` | `backend/.env` | `node -e "console.log(require('crypto').randomBytes(24).toString('hex'))"` |
+| Mot de passe de `courses_app` | `backend/.env` | même commande que `DB_PASSWORD` |
+
+### Utilisateur de base de données à droits minimum
+
+Principe du moindre privilège : l'application n'a besoin que de lire et d'écrire des données, pas de créer ou supprimer des tables. Le script `sql/roles.sql` crée l'utilisateur `courses_app` avec `SELECT`, `INSERT`, `UPDATE` et `DELETE` uniquement (pas de `CREATE`, `DROP`, `ALTER` ni `TRUNCATE`). Le nom de l'utilisateur et ses droits ne sont pas secrets ; seul son mot de passe l'est.
+
+1. Générer un mot de passe (commande du tableau ci-dessus).
+2. Lancer le script, base démarrée (le mot de passe est passé en paramètre, il n'est pas dans le fichier) :
+
+```bash
+docker exec -i courses_collaboratives_db psql -U <DB_USER> -d courses_collaboratives -v app_password="<MOT_DE_PASSE>" < sql/roles.sql
+```
+
+3. Vérifier : se connecter avec `courses_app`, un `SELECT` doit marcher et `DROP TABLE` doit être refusé (`must be owner of table`).
+
+### Rotation
+
+- `JWT_SECRET` : à changer tous les 90 jours en production. Conséquence : tous les jetons existants sont invalidés, chaque personne doit se reconnecter.
+- Mots de passe de la base : `ALTER USER courses_app WITH PASSWORD '<nouveau>';`, puis mettre à jour `backend/.env`.
 
 ---
 
