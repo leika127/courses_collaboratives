@@ -17,9 +17,10 @@ Projet réalisé à Ada Tech School dans le cadre du projet Lovelace Factory.
 8. [Structure du projet](#structure-du-projet)
 9. [Intégration continue (CI)](#intégration-continue-ci)
 10. [Gestion des secrets](#gestion-des-secrets)
-11. [Dépannage](#dépannage)
-12. [Contribuer](#contribuer)
-13. [Équipe](#équipe)
+11. [Mise en ligne (Render + Neon)](#mise-en-ligne-render--neon)
+12. [Dépannage](#dépannage)
+13. [Contribuer](#contribuer)
+14. [Équipe](#équipe)
 
 ---
 
@@ -140,7 +141,8 @@ cd ..
 **Rien à faire : c'est automatique.** Au **premier** `docker compose up`, PostgreSQL exécute tout seul, dans cet ordre :
 
 1. `sql/migration_up.sql` : création des tables ;
-2. `sql/seed.sql` : données de test (20 rayons, le catalogue d'articles, une famille d'exemple).
+2. `sql/seed_catalogue.sql` : le catalogue (20 rayons et leurs articles) ;
+3. `sql/seed.sql` : données de test (une famille d'exemple, une liste et 2 courses terminées).
 
 ⚠️ Ces scripts ne s'exécutent que si la base est **vide** (premier lancement). Si le schéma SQL a changé depuis, ou pour repartir de zéro, il faut supprimer la base et la recréer (**cela efface toutes les données**) :
 
@@ -210,6 +212,11 @@ cd ..
 |---|---|
 | `npm run start:dev` | Lance le serveur avec nodemon (redémarrage automatique) |
 | `npm start` | Lance le serveur sans redémarrage automatique |
+| `npm run db:migrate` | Crée les tables (`sql/migration_up.sql`) ; sans risque si relancé |
+| `npm run db:seed` | Charge le catalogue (`sql/seed_catalogue.sql`) s'il est absent |
+| `npm run db:create-user` | Crée ou met à jour l'utilisateur `courses_app` à droits minimum (mot de passe : `APP_DB_PASSWORD`) |
+
+> Chaque script `db:...` existe aussi en version `:prod` (ex. `npm run db:migrate:prod`) : il lit alors `backend/.env.production` pour agir sur la base en ligne (voir [Mise en ligne](#mise-en-ligne-render--neon)).
 
 ### Frontend (`frontend/`)
 
@@ -290,6 +297,7 @@ courses_collaboratives/
 │   │   ├── app.js              # Configure Express (CORS, JSON, cookies, routes)
 │   │   ├── db.js               # Connexion à PostgreSQL
 │   │   └── server.js           # Point d'entrée : démarre le serveur
+│   ├── scripts/                # Scripts de base : migrate, seed, create-user
 │   ├── docker-compose.yml      # Conteneur PostgreSQL (lance migration + seed)
 │   ├── .env.exemple            # Modèle des variables d'environnement
 │   ├── swagger.json            # Documentation de l'API (Swagger)
@@ -316,7 +324,8 @@ courses_collaboratives/
 ├── sql/
 │   ├── migration_up.sql        # Création des tables
 │   ├── migration_down.sql      # Suppression des tables (⚠️ efface tout)
-│   ├── seed.sql                # Données de test
+│   ├── seed_catalogue.sql      # Catalogue : 20 rayons et leurs articles (local + en ligne)
+│   ├── seed.sql                # Données de test (local uniquement)
 │   └── tests/                  # Tests des contraintes SQL
 ├── .gitignore
 ├── eslint.config.mjs           # Configuration ESLint (racine) : Node pour backend/, navigateur pour frontend/
@@ -396,6 +405,70 @@ docker exec -i courses_collaboratives_db psql -U <DB_USER> -d courses_collaborat
 
 - `JWT_SECRET` : à changer tous les 90 jours en production. Conséquence : tous les jetons existants sont invalidés, chaque personne doit se reconnecter.
 - Mots de passe de la base : `ALTER USER courses_app WITH PASSWORD '<nouveau>';`, puis mettre à jour `backend/.env`.
+
+---
+
+## Mise en ligne (Render + Neon)
+
+L'application est hébergée gratuitement, en région **Francfort** :
+
+| Service | Rôle |
+|---|---|
+| [Render](https://render.com) (Web Service gratuit) | Un seul service Node : Express sert l'API (`/api/...`) **et** le site React construit (`frontend/dist`). Site et API sont à la même adresse, donc le cookie de connexion fonctionne sans réglage CORS. |
+| [Neon](https://neon.tech) (PostgreSQL gratuit) | La base de données. Connexion chiffrée (`sslmode=verify-full`). |
+
+> Sur l'offre gratuite, le service Render **s'endort** après une période sans visite : le premier chargement peut prendre une trentaine de secondes.
+
+### 1. Préparer la base Neon (une seule fois)
+
+Les scripts tournent **depuis votre PC** et se connectent directement à Neon.
+
+1. Créer `backend/.env.production` (ignoré par Git, ne jamais le commiter) :
+
+```bash
+# Connection string Neon, compte propriétaire (bouton « Connect » dans Neon)
+DATABASE_URL=postgresql://neondb_owner:<mot_de_passe>@<hôte>.eu-central-1.aws.neon.tech/neondb?sslmode=verify-full&channel_binding=require
+# Mot de passe de courses_app : node -e "console.log(require('crypto').randomBytes(24).toString('hex'))"
+APP_DB_PASSWORD=<48 caractères>
+```
+
+2. Depuis `backend/`, dans cet ordre :
+
+```bash
+npm run db:migrate:prod      # crée les tables
+npm run db:seed:prod         # charge le catalogue (pas les données de test)
+npm run db:create-user:prod  # crée courses_app (lecture/écriture des données uniquement)
+```
+
+Les trois scripts peuvent être relancés sans risque.
+
+### 2. Créer le service Render
+
+**New → Web Service**, puis :
+
+| Champ | Valeur |
+|---|---|
+| Source | dépôt GitHub `leika127/courses_collaboratives` |
+| Branch | `main` |
+| Region | Frankfurt (EU Central) |
+| Root Directory | *(vide)* |
+| Build Command | `npm run build` |
+| Start Command | `npm start` |
+| Instance Type | Free |
+| Health Check Path (Advanced) | `/api` |
+
+Variables d'environnement :
+
+| Variable | Valeur |
+|---|---|
+| `NODE_ENV` | `production` |
+| `DATABASE_URL` | la connection string Neon **avec l'utilisateur `courses_app`** et son mot de passe (`APP_DB_PASSWORD`), jamais `neondb_owner` |
+| `JWT_SECRET` | une clé **propre à la production** (différente de celle de votre PC) |
+| `JWT_EXPIRES_IN` | `7d` |
+
+### 3. Mettre à jour l'application en ligne
+
+Render redéploie **automatiquement** à chaque nouveau commit sur `main` : `dev` → PR de release vers `main` → merge. Si une PR modifie `sql/migration_up.sql`, relancer `npm run db:migrate:prod` **avant** le merge vers `main`.
 
 ---
 
