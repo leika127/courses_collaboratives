@@ -101,15 +101,18 @@ Toutes les dépendances (dont `swagger-ui-express`) sont déjà déclarées dans
 
 ### 3. Configurer les variables d'environnement
 
-Copier le fichier d'exemple, puis remplir les valeurs :
+Aucune adresse ni aucun port n'est écrit dans le code : tout vient de deux fichiers `.env`, à créer à partir de leurs modèles :
 
 ```bash
 cp backend/.env.exemple backend/.env
+cp frontend/.env.exemple frontend/.env
 ```
+
+#### `backend/.env`
 
 | Variable | Rôle | Exemple |
 |---|---|---|
-| `PORT` | Port du serveur Express | `3000` |
+| `PORT` | Port du serveur Express (**obligatoire**) | `3000` |
 | `DB_HOST` | Adresse de PostgreSQL | `localhost` |
 | `DB_PORT` | Port de PostgreSQL | `5432` |
 | `DB_USER` | Utilisateur PostgreSQL (créé par Docker au premier lancement) | `courses` |
@@ -117,6 +120,9 @@ cp backend/.env.exemple backend/.env
 | `DB_NAME` | Nom de la base | `courses_collaboratives` |
 | `JWT_SECRET` | Clé secrète qui signe les jetons de connexion (**obligatoire**, le serveur refuse de démarrer sans elle) | une longue chaîne aléatoire, voir la commande ci-dessous |
 | `JWT_EXPIRES_IN` | Durée de validité d'une connexion | `7d` (7 jours) |
+| `CORS_ORIGIN` | Adresse(s) du front autorisée(s) à appeler l'API, séparées par des virgules (**obligatoire**) | `http://localhost:5173` |
+
+Si `JWT_SECRET`, `PORT` ou `CORS_ORIGIN` manque, le serveur refuse de démarrer et affiche la variable manquante.
 
 Pour générer `JWT_SECRET` :
 
@@ -127,6 +133,15 @@ node -e "console.log(require('crypto').randomBytes(64).toString('hex'))"
 Les variables `DB_*` servent **à la fois** à l'API et à `docker-compose.yml`, qui crée l'utilisateur et la base avec ces valeurs : remplissez-les **avant** le premier `docker compose up`.
 
 ⚠️ Le fichier `backend/.env` contient des mots de passe : il est ignoré par Git et ne doit **jamais** être commité.
+
+#### `frontend/.env` (développement local uniquement)
+
+| Variable | Rôle | Exemple |
+|---|---|---|
+| `FRONT_PORT` | Port du serveur Vite (le front) | `5173` |
+| `BACK_URL` | Adresse du back Express, vers laquelle Vite transmet les appels `/api` | `http://localhost:3000` |
+
+`FRONT_PORT` doit correspondre à `CORS_ORIGIN` du back, et `BACK_URL` à son `PORT`. Ces variables ne servent qu'à `npm run dev` : en ligne, le site est construit (`npm run build`) puis servi par Express, à la même adresse que l'API.
 
 ### 4. Démarrer la base de données
 
@@ -465,6 +480,7 @@ Variables d'environnement :
 | `DATABASE_URL` | la connection string Neon **avec l'utilisateur `courses_app`** et son mot de passe (`APP_DB_PASSWORD`), jamais `neondb_owner` |
 | `JWT_SECRET` | une clé **propre à la production** (différente de celle de votre PC) |
 | `JWT_EXPIRES_IN` | `7d` |
+| `CORS_ORIGIN` | l'adresse du site Render, ex. `https://courses-collaboratives.onrender.com` |
 
 ### 3. Mettre à jour l'application en ligne
 

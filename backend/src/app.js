@@ -15,9 +15,17 @@ import { fileURLToPath } from 'node:url';
 // Il ne démarre PAS le serveur : c'est le rôle de server.js
 export const app = express();
 
+// CORS : seules ces adresses (le front) ont le droit d'appeler l'API depuis un navigateur.
+// Elles viennent de CORS_ORIGIN (séparées par des virgules), vérifiée au démarrage par server.js.
+const originesAutorisees = (process.env.CORS_ORIGIN ?? '')
+  .split(',')
+  .map((origine) => {
+    return origine.trim();
+  });
+
 app.use(
   cors({
-    origin: 'http://localhost:5173',
+    origin: originesAutorisees,
     credentials: true,
   }),
 );
@@ -29,7 +37,7 @@ app.get('/api', (req, res) => {
   return res.send('Ok, la connexion est établie !');
 });
 
-// Documentation de l'API : http://localhost:3000/api-docs
+// Documentation de l'API : /api-docs
 const swaggerDocument = JSON.parse(
   readFileSync(new URL('../swagger.json', import.meta.url), 'utf8'),
 );
