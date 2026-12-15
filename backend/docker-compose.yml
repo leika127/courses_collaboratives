@@ -14,7 +14,8 @@ services:
       # Ces scripts ne s'exécutent automatiquement que si le volume est vide
       # (première initialisation du conteneur).
       - ../sql/migration_up.sql:/docker-entrypoint-initdb.d/01_migration_up.sql:ro
-      - ../sql/seed.sql:/docker-entrypoint-initdb.d/02_seed.sql:ro
+      - ../sql/seed_catalogue.sql:/docker-entrypoint-initdb.d/02_seed_catalogue.sql:ro
+      - ../sql/seed.sql:/docker-entrypoint-initdb.d/03_seed.sql:ro
 
 volumes:
   db_data:

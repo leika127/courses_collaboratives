@@ -10,5 +10,12 @@ export default [
       'prefer-const': 'error', // si une variable n'est jamais réassignée → const
     },
   },
+  {
+    // Scripts lancés dans le terminal (npm run db:...) : afficher le résultat est leur rôle
+    files: ['scripts/**/*.js'],
+    rules: {
+      'no-console': 'off',
+    },
+  },
   //prettier, //ajoute prettier dans la config eslint pour éviter les conflits entre les deux
 ];

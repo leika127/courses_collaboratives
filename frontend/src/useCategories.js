@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 
-const API_URL_CATEGORIES = 'http://localhost:3000/api/categories'
+const API_URL_CATEGORIES = '/api/categories'
 
 export function useCategories() {
   const [categories, setCategories] = useState([])

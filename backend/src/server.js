@@ -3,15 +3,20 @@ import { app } from './app.js';
 
 // server.js : DÉMARRE l'application définie dans app.js
 
-// Sans clé secrète, impossible de signer les tokens : on refuse de démarrer
-if (!process.env.JWT_SECRET) {
+// Aucune adresse ni aucun port n'est écrit dans le code : tout vient du .env (ou de Render).
+// S'il manque une variable indispensable, on refuse de démarrer avec un message clair.
+const variablesObligatoires = ['JWT_SECRET', 'PORT', 'CORS_ORIGIN'];
+const manquantes = variablesObligatoires.filter((nom) => {
+  return !process.env[nom];
+});
+if (manquantes.length > 0) {
   console.error(
-    'JWT_SECRET manquant : copie .env.exemple en .env et remplis-le',
+    `Variable(s) manquante(s) : ${manquantes.join(', ')}. Copie backend/.env.exemple en backend/.env et remplis-le.`,
   );
   process.exit(1);
 }
 
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT;
 
 app.listen(PORT, (error) => {
   if (error) {
