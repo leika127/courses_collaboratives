@@ -3,6 +3,10 @@
 Application web de liste de courses partagée pour les familles.
 Projet réalisé à Ada Tech School dans le cadre du projet Lovelace Factory.
 
+🔗 **Application en ligne : [courses-collaboratives.onrender.com](https://courses-collaboratives.onrender.com)**
+
+> Hébergée sur une offre gratuite : le premier chargement peut prendre jusqu'à une minute, le temps que le serveur se réveille. Créez un compte pour tester.
+
 ---
 
 ## Sommaire
