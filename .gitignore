@@ -5,3 +5,5 @@ cahier-des-charges-projet Lovelace Factory.pdf
 .DS_Store
 .vscode
 *.log
+.env.production.exemple
+

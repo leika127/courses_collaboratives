@@ -1370,12 +1370,13 @@ button.suggestion-item {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 64px;
-  height: 64px;
-  margin-bottom: 38px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.85);
-  font-size: 32px;
+  width: 72px;
+  height: 72px;
+  margin-bottom: 26px;
+  border-radius: 24px;
+  background: var(--accent);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+  transform: rotate(-6deg);
 }
 
 .auth-marque {
@@ -1388,6 +1389,31 @@ button.suggestion-item {
 .auth-accroche {
   font-size: 17px;
   color: #d4d4d4;
+}
+
+.auth-marque {
+  font-size: 40px;
+}
+
+/* Petits fruits et légumes qui décorent le cercle clair en haut à droite */
+.auth-fruits {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  display: grid;
+  grid-template-columns: repeat(2, 40px);
+  gap: 8px;
+}
+
+.auth-fruits span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.7);
+  font-size: 22px;
 }
 
 .formulaire h1 {
