@@ -1,111 +1,1439 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap');
+
+/* ==========================================================
+   Variables : palette « Brume », bouton bleu ciel
+   ========================================================== */
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+  --fond: #ffffff;
+  --encre: #111111;
+  --gris: #6b6b6b;
+  --filet: #e5e5e5;
+  --bordure: #cfcfcf;
+  --blanc: #ffffff;
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+  /* tuiles par rayon */
+  --tuile-1: #d4e4f7;
+  --tuile-2: #dfd8f4;
+  --tuile-3: #f6dbe6;
+  --tuile-4: #efe6d6;
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  /* bouton principal : bleu ciel, texte noir dessus */
+  --accent: #a9c8f2;
+  --sur-accent: #111111;
+  --accent-soutenu: #5f8fd8; /* barre de progression / actif */
 
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+  --alerte-fond: #efe6d6;
+  --alerte-texte: #3a2f1c;
+
+  --rayon: 16px;
+  --pilule: 999px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
 body {
   margin: 0;
+  background: var(--fond);
+  color: var(--encre);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 18px;
 }
 
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-}
-
+/* ==========================================================
+   Typographie
+   ========================================================== */
 h1,
 h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
+  margin: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.04em;
 }
 
 h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
+  font-size: 36px;
+  line-height: 1;
 }
+
 h2 {
+  font-size: 22px;
+  line-height: 1.15;
+}
+
+a {
+  color: var(--encre);
+  text-decoration: none;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--encre);
+  outline-offset: 2px;
+}
+
+.texte-gris {
+  color: var(--gris);
+  font-size: 16px;
+}
+
+/* ==========================================================
+   Structure
+   ========================================================== */
+.app {
+  max-width: 480px;
+  min-height: 100vh;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.page {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 28px 20px 90px;
+}
+
+.entete {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.titre-ligne {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* ==========================================================
+   Accueil : tuiles par rayon
+   ========================================================== */
+.grille-rayons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.tuile {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 132px;
+  padding: 14px;
+  border-radius: 20px;
+  background: var(--tuile-1);
+  color: var(--encre);
+  text-decoration: none;
+}
+
+.tuile-1 { background: var(--tuile-1); }
+.tuile-2 { background: var(--tuile-2); }
+.tuile-3 { background: var(--tuile-3); }
+.tuile-4 { background: var(--tuile-4); }
+
+.tuile-numero {
+  font-size: 14px;
+  color: #3d3d3d;
+}
+
+.tuile strong {
+  display: block;
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.tuile-nom {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+/* ==========================================================
+   Cartes
+   ========================================================== */
+.carte {
+  background: var(--fond);
+  border: 1px solid var(--filet);
+  border-radius: 20px;
+  padding: 16px 18px;
+}
+
+.carte .bouton {
+  margin-top: 12px;
+}
+
+/* ==========================================================
+   Boutons
+   ========================================================== */
+.bouton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 0 24px;
+  border: none;
+  border-radius: var(--pilule);
+  background: var(--accent);
+  color: var(--sur-accent);
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.bouton:active {
+  background: var(--accent-soutenu);
+}
+
+.bouton-secondaire {
+  background: transparent;
+  color: var(--encre);
+  border: 2px solid var(--encre);
+}
+
+.bouton-secondaire:active {
+  background: var(--tuile-1);
+}
+
+.bouton-discret {
+  min-height: 52px;
+  background: var(--tuile-1);
+  color: var(--encre);
+  font-size: 16px;
+}
+
+.bouton-ajout {
+  min-height: 40px;
+  padding: 0 16px;
+  border: none;
+  border-radius: var(--pilule);
+  background: var(--accent);
+  color: var(--sur-accent);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+
+.bouton-ajout:active {
+  background: var(--accent-soutenu);
+}
+
+/* ==========================================================
+   Formulaires
+   ========================================================== */
+.champ {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.champ label {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+input[type='text'],
+input[type='email'],
+input[type='password'],
+select {
+  height: 56px;
+  width: 100%;
+  padding: 0 16px;
+  border: 1.5px solid var(--bordure);
+  border-radius: 14px;
+  background: var(--fond);
+  color: var(--encre);
+  font-family: inherit;
+  font-size: 17px;
+}
+
+.ligne-ajout {
+  display: flex;
+  gap: 10px;
+}
+
+/* ==========================================================
+   Pages Liste et Rayons : en-têtes et structures de lignes
+   ========================================================== */
+.entete-liste {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sous-titre {
+  margin: 0;
+  color: var(--gris);
+  font-size: 18px;
+}
+
+.lien-retour {
+  color: var(--gris);
+  font-size: 16px;
+  text-decoration: none;
+}
+
+.liste-articles {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ligne-article {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 60px;
+  border-top: 1px solid var(--filet);
+}
+
+.liste-articles .ligne-article {
+  gap: 12px;
+  min-height: 68px;
+  padding: 8px 12px 8px 16px;
+  border: 1px solid var(--filet);
+  border-top: none;
+  border-bottom: 1px solid var(--filet);
+  border-radius: 20px;
+  background: var(--fond);
+}
+
+.ligne-article:first-child {
+  border-top: none;
+}
+
+.ligne-article input[type='checkbox'] {
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  accent-color: var(--encre);
+}
+
+.ligne-article label {
+  flex: 1;
+  padding: 12px 0;
+  font-size: 18px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/* article déjà pris : cadre sans fond, texte barré */
+.ligne-article.pris {
+  background: transparent;
+}
+
+.ligne-article.pris label,
+.ligne-article.pris span {
+  color: #9a9a9a;
+  text-decoration: line-through;
+}
+
+.ligne-article.pris .badge {
+  text-decoration: none;
+}
+
+.nom-article {
+  flex: 1;
+}
+
+.numero-article {
+  width: 22px;
+  flex: none;
+  color: var(--gris);
+  font-size: 15px;
+}
+
+/* ==========================================================
+   Badges et alertes
+   ========================================================== */
+.badge {
+  padding: 4px 12px;
+  border-radius: var(--pilule);
+  background: var(--tuile-1);
+  color: var(--encre);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.badge-alerte {
+  background: var(--alerte-fond);
+  color: var(--alerte-texte);
+}
+
+.alerte {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--rayon);
+  background: var(--alerte-fond);
+  color: var(--alerte-texte);
+  font-size: 16px;
+}
+
+/* ==========================================================
+   Produits
+   ========================================================== */
+.produit {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.produit-haut {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.produit-photo {
+  width: 72px;
+  height: 72px;
+  flex: none;
+  border-radius: 16px;
+  background: var(--tuile-1);
+}
+
+.produit-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.produit-actions .bouton {
+  flex: 1;
+  min-height: 52px;
+  font-size: 15px;
+}
+
+/* ==========================================================
+   Rayons dépliables
+   ========================================================== */
+details.rayon {
+  background: var(--fond);
+  border: 1px solid var(--filet);
+  border-radius: 20px;
+}
+
+details.rayon summary {
+  display: flex;
+  align-items: center;
+  min-height: 68px;
+  padding: 0 18px;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  list-style: none;
+  cursor: pointer;
+}
+
+details.rayon summary::-webkit-details-marker {
+  display: none;
+}
+
+details.rayon summary::after {
+  content: '\25BE'; /* ▾ */
+  margin-left: auto;
+}
+
+details.rayon[open] summary::after {
+  content: '\25B4'; /* ▴ */
+}
+
+.sous-categories {
+  padding: 0 18px 12px;
+}
+
+.sous-categories a {
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+  border-top: 1px solid var(--filet);
+  color: var(--encre);
+  font-size: 17px;
+  text-decoration: none;
+}
+
+.sous-categories a.voir-tout {
+  margin-bottom: 6px;
+  padding: 0 16px;
+  border: none;
+  border-radius: 12px;
+  background: var(--tuile-1);
+  color: var(--encre);
+  font-weight: 700;
+}
+
+/* ==========================================================
+   Progression
+   ========================================================== */
+.progression-texte {
+  margin: 12px 0 6px;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--gris);
+}
+
+.barre {
+  height: 10px;
+  margin-bottom: 8px;
+  border-radius: 5px;
+  background: var(--tuile-1);
+}
+
+.barre-remplie {
+  height: 10px;
+  border-radius: 5px;
+  background: var(--accent-soutenu);
+}
+
+/* ==========================================================
+   Sélecteur de quantité (pilule groupée − x1 +)
+   ========================================================== */
+.quantite-selecteur {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  border: 1px solid var(--filet);
+  border-radius: var(--pilule);
+  background: var(--fond);
+}
+
+.quantite-selecteur .badge {
+  min-width: 34px;
+  padding: 4px 6px;
+  text-align: center;
+  background: transparent;
+  font-weight: 700;
+}
+
+.btn-quantite,
+.btn-supprimer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 50%;
+  background: var(--tuile-1);
+  color: var(--encre);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.btn-supprimer {
+  font-size: 14px;
+  background: transparent;
+  color: var(--gris);
+}
+
+.btn-quantite:active,
+.btn-supprimer:active {
+  transform: scale(0.92);
+  background: var(--tuile-3);
+  color: var(--encre);
+}
+/* Boutons de quantité bloqués quand l'article est coché */
+.btn-quantite:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* ==========================================================
+   Navigation du bas
+   ========================================================== */
+.nav-bas {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  padding: 6px 8px 10px;
+  background: var(--fond);
+  border-top: 1px solid var(--filet);
+}
+
+.nav-bas a {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  color: var(--gris);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.nav-bas a.actif {
+  color: var(--encre);
+  font-weight: 700;
+  background: var(--tuile-1);
+  border-radius: 14px;
+}
+
+/* ==========================================================
+   Recherche et suggestions
+   ========================================================== */
+.champ-recherche {
+  position: relative;
+}
+
+.suggestions-liste {
+  position: absolute;
+  z-index: 10;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin: 8px 0 0;
+  padding: 6px;
+  list-style: none;
+  max-height: 240px;
+  overflow-y: auto;
+  background: var(--fond);
+  border: 1px solid var(--filet);
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.suggestion-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 52px;
+  padding: 0 14px;
+  border-radius: 14px;
+  cursor: pointer;
+}
+
+.suggestion-item:hover,
+.suggestion-item:active {
+  background: var(--tuile-1);
+}
+
+.suggestion-ajout {
+  font-size: 15px;
+  font-weight: 700;
+}
+/* ==========================================================
+   Formulaires de connexion et d'inscription
+   ========================================================== */
+.formulaire {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.bouton:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.nav-bas .bouton-deconnexion {
+  flex: 1;
+  min-height: 56px;
+  border: none;
+  background: transparent;
+  color: var(--gris);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/* ==========================================================
+   COUCHE « DESIGN » : à garder TOUT EN BAS de index.css
+   (elle redéfinit le style des cartes, boutons, liste, nav)
+   Mêmes couleurs, juste du relief et des formes plus douces.
+   ========================================================== */
+:root {
+  --fond-page: #f4f6fa;           /* gris-bleu très pâle : fait ressortir les cartes blanches */
+  --ombre: 0 8px 24px rgba(17, 17, 17, 0.06);
+  --ombre-bouton: 0 8px 18px var(--lueur);
+  --hero: #111111;                /* grande carte et onglet actif */
+  --lueur: rgba(95, 143, 216, 0.35); /* ombre des boutons colorés */
+}
+
+body {
+  background: var(--fond-page);
+}
+
+.page {
+  gap: 18px;
+  padding: 32px 20px 120px; /* place pour la barre flottante */
+}
+
+/* ---------- En-tête ---------- */
+h1 {
+  font-size: 40px;
+}
+
+.entete .texte-gris {
+  font-size: 17px;
+}
+
+/* ---------- Cartes : blanches, sans trait, avec ombre douce ---------- */
+.carte {
+  padding: 22px 20px;
+  border: none;
+  border-radius: 28px;
+  background: var(--blanc);
+  box-shadow: var(--ombre);
+}
+
+/* ---------- Boutons ---------- */
+.bouton {
+  min-height: 58px;
+  box-shadow: var(--ombre-bouton);
+}
+
+.bouton-secondaire,
+.bouton-discret {
+  box-shadow: none;
+}
+
+.bouton-secondaire {
+  background: var(--blanc);
+  border: none;
+  box-shadow: var(--ombre);
+}
+
+/* Lien-bouton avec flèche ronde, comme « Explore menu → » */
+.carte > a.bouton,
+a.bouton-secondaire {
+  justify-content: space-between;
+  padding: 0 8px 0 24px;
+}
+
+.carte > a.bouton::after,
+a.bouton-secondaire::after {
+  content: '\2192'; /* → */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--hero);
+  color: var(--blanc);
+  font-size: 20px;
+}
+
+/* ---------- Barre de progression ---------- */
+.barre,
+.barre-remplie {
+  height: 12px;
+  border-radius: var(--pilule);
+}
+
+/* ---------- Champs ---------- */
+input[type='text'],
+input[type='email'],
+input[type='password'],
+select {
+  height: 58px;
+  padding: 0 20px;
+  border: 1.5px solid transparent;
+  border-radius: var(--pilule);
+  background: var(--blanc);
+  box-shadow: var(--ombre);
+}
+
+input[type='text']:focus,
+input[type='email']:focus,
+input[type='password']:focus,
+select:focus {
+  border-color: var(--encre);
+}
+
+/* ---------- Tuiles de rayons ---------- */
+.grille-rayons {
+  gap: 12px;
+}
+
+.tuile {
+  min-height: 150px;
+  padding: 18px;
+  border-radius: 28px;
+  box-shadow: var(--ombre);
+}
+
+.tuile-numero {
+  align-self: flex-start;
+  padding: 3px 10px;
+  border-radius: var(--pilule);
+  background: rgba(255, 255, 255, 0.65);
+  font-weight: 500;
+}
+
+/* ---------- Rayons dépliables ---------- */
+details.rayon {
+  border: none;
+  border-radius: 24px;
+  background: var(--blanc);
+  box-shadow: var(--ombre);
+}
+
+/* ---------- Liste : une carte par article ---------- */
+.liste-articles {
+  gap: 12px;
+}
+
+.liste-articles .ligne-article {
+  min-height: 72px;
+  padding: 8px 14px 8px 18px;
+  border: none;
+  border-radius: 24px;
+  background: var(--blanc);
+  box-shadow: var(--ombre);
+}
+
+.liste-articles .ligne-article.pris {
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow: none;
+}
+
+/* Case à cocher ronde */
+.ligne-article input[type='checkbox'] {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border: 2px solid var(--encre);
+  border-radius: 50%;
+  background: var(--blanc);
+  cursor: pointer;
+}
+
+.ligne-article input[type='checkbox']:checked {
+  border-color: var(--hero);
+  background: var(--hero);
+}
+
+.ligne-article input[type='checkbox']:checked::after {
+  content: '\2713'; /* ✓ */
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--blanc);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* ---------- Quantité et suppression ---------- */
+.quantite-selecteur {
+  padding: 4px;
+  border: none;
+  background: var(--fond-page);
+}
+
+.btn-quantite {
+  width: 32px;
+  height: 32px;
+  background: var(--accent);
+}
+
+.btn-supprimer {
+  width: 34px;
+  height: 34px;
+  background: var(--fond-page);
+  color: var(--encre);
+}
+
+/* ---------- Suggestions de recherche ---------- */
+.suggestions-liste {
+  border: none;
+  border-radius: 24px;
+  box-shadow: 0 12px 32px rgba(17, 17, 17, 0.12);
+}
+
+/* ---------- Barre du bas : flottante, en pilule ---------- */
+.nav-bas {
+  bottom: 14px;
+  width: calc(100% - 32px);
+  max-width: 448px;
+  gap: 4px;
+  padding: 8px;
+  border: none;
+  border-radius: var(--pilule);
+  background: var(--blanc);
+  box-shadow: 0 10px 30px rgba(17, 17, 17, 0.14);
+}
+
+.nav-bas a,
+.nav-bas .bouton-deconnexion {
+  min-height: 48px;
+  border-radius: var(--pilule);
+}
+
+.nav-bas a.actif {
+  background: var(--hero);
+  color: var(--blanc);
+}
+
+/* ==========================================================
+   PARTIE 2 : accueil « héros », rayons illustrés, nav à icônes
+   ========================================================== */
+
+/* ---------- Accueil : en-tête avec initiale ---------- */
+.barre-haut {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.barre-haut h1 {
+  font-size: 30px;
+}
+
+.avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--tuile-2);
   font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
+  font-weight: 700;
+}
+
+/* ---------- Accueil : grande carte noire ---------- */
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow: hidden;
+  padding: 26px 22px 22px;
+  border-radius: 36px;
+  background: var(--hero);
+  color: var(--blanc);
+}
+
+/* grand rond décoratif en haut à droite */
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -70px;
+  right: -60px;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.9;
+}
+
+.hero > * {
+  position: relative;
+}
+
+.hero-etiquette {
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--blanc);
+}
+
+.hero-chiffre {
+  display: flex;
+  flex-direction: column;
+  margin: 28px 0 4px;
+}
+
+.hero-chiffre strong {
+  font-size: 88px;
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+}
+
+.hero-chiffre span {
+  font-size: 20px;
+  color: #d4d4d4;
+}
+
+.hero .barre {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.hero .barre-remplie {
+  background: var(--accent);
+}
+
+.hero-detail {
+  margin: 0;
+  font-size: 15px;
+  color: #bdbdbd;
+}
+
+.hero-puces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 4px 0 6px;
+  padding: 0;
+  list-style: none;
+}
+
+.hero-puces li {
+  padding: 8px 16px;
+  border-radius: var(--pilule);
+  background: rgba(255, 255, 255, 0.14);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.bouton-hero {
+  justify-content: space-between;
+  padding: 0 8px 0 24px;
+  box-shadow: none;
+}
+
+.bouton-hero::after {
+  content: '\2192'; /* → */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--hero);
+  color: var(--blanc);
+  font-size: 20px;
+}
+
+/* ---------- Titre de section ---------- */
+.lien-discret {
+  color: var(--gris);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+/* ---------- Rayons illustrés (emoji) ---------- */
+.tuile-icone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.7);
+  font-size: 28px;
+}
+
+.tuile {
+  gap: 20px;
+}
+
+.tuile strong {
+  font-size: 34px;
+}
+
+/* Accueil : rangée de rayons qui défile à l'horizontale */
+.rayons-defilants {
+  display: flex;
+  gap: 12px;
+  margin: 0 -20px;
+  padding: 4px 20px 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-left: 20px;
+  scrollbar-width: none;
+}
+
+.rayons-defilants::-webkit-scrollbar {
+  display: none;
+}
+
+.rayons-defilants .tuile {
+  flex: none;
+  width: 140px;
+  min-height: 150px;
+  scroll-snap-align: start;
+}
+
+/* ---------- Boutons « + Ajouter » ---------- */
+.bouton-ajout {
+  min-height: 44px;
+  padding: 0 18px;
+  box-shadow: var(--ombre-bouton);
+}
+
+.numero-article {
+  color: #a8a8a8;
+}
+
+/* ---------- Barre du bas avec icônes ---------- */
+.nav-bas a,
+.nav-bas .bouton-deconnexion {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 56px;
+  font-size: 12px;
+}
+
+.nav-bas .bouton-deconnexion {
+  flex: 1;
+}
+
+/* Champs posés sur une carte blanche : fond gris pâle pour qu'on les voie */
+.carte input[type='text'],
+.carte input[type='email'],
+.carte input[type='password'],
+.carte select {
+  background: var(--fond-page);
+  box-shadow: none;
+}
+
+/* ==========================================================
+   PARTIE 3 : confort d'utilisation (UX)
+   ========================================================== */
+
+/* ---------- En-tête collé en haut quand on fait défiler ---------- */
+.entete-collant {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: -32px -20px 0;
+  padding: 32px 20px 12px;
+  background: var(--fond-page);
+}
+
+.entete-collant h1 {
+  font-size: 34px;
+}
+
+.compteur {
+  padding: 3px 12px;
+  border-radius: var(--pilule);
+  background: var(--tuile-1);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* ---------- Groupes de la liste ---------- */
+.titre-groupe {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  font-size: 18px;
+}
+
+.liste-articles .ligne-article {
+  transition: transform 0.15s, opacity 0.2s, box-shadow 0.2s;
+}
+
+/* ---------- Liste vide ---------- */
+.etat-vide {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 40px 24px;
+  border-radius: 28px;
+  background: var(--blanc);
+  box-shadow: var(--ombre);
+  text-align: center;
+}
+
+.etat-vide-icone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 84px;
+  height: 84px;
+  margin-bottom: 6px;
+  border-radius: 50%;
+  background: var(--tuile-1);
+  font-size: 42px;
+}
+
+.etat-vide .bouton {
+  width: 100%;
+  margin-top: 12px;
+}
+
+/* ---------- Recherche : suggestions touchables ---------- */
+.suggestions-liste li {
+  list-style: none;
+}
+
+button.suggestion-item {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--encre);
+  font-family: inherit;
+  font-size: 17px;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* ---------- Page d'un rayon ---------- */
+.entete-rayon {
+  flex-direction: row;
+  align-items: center;
+  gap: 14px;
+}
+
+.entete-rayon h1 {
+  font-size: 28px;
+}
+
+.btn-retour {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--blanc);
+  box-shadow: var(--ombre);
+  font-size: 22px;
+}
+
+.bouton-rond {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: var(--ombre-bouton);
+  color: var(--sur-accent);
+  font-family: inherit;
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.deja-dans-liste {
+  padding: 6px 14px;
+  border-radius: var(--pilule);
+  background: var(--tuile-1);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* ---------- Retour visuel au toucher ---------- */
+.bouton,
+.bouton-rond,
+.btn-quantite,
+.btn-supprimer,
+.tuile,
+.btn-retour,
+.nav-bas a,
+.nav-bas .bouton-deconnexion {
+  transition: transform 0.12s, background 0.2s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.bouton:active,
+.bouton-rond:active,
+.tuile:active,
+.btn-retour:active {
+  transform: scale(0.96);
+}
+
+/* Les personnes qui réduisent les animations n'en ont aucune */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    scroll-behavior: auto !important;
   }
 }
-p {
+
+/* ---------- Emoji devant chaque article d'un rayon ---------- */
+.item-icone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--tuile-1);
+  font-size: 22px;
+}
+
+/* Dans la liste : l'emoji est plus petit, et pâle quand l'article est pris */
+.liste-articles .ligne-article input[type='checkbox'] + .item-icone {
+  width: 40px;
+  height: 40px;
+  font-size: 20px;
+}
+
+.ligne-article.pris .item-icone {
+  opacity: 0.45;
+  filter: grayscale(1);
+}
+
+/* Liste : on resserre un peu pour laisser de la place au nom de l'article */
+.liste-articles .ligne-article {
+  gap: 10px;
+  padding-left: 14px;
+}
+
+.liste-articles .ligne-article label {
+  min-width: 0;
+  font-size: 17px;
+  line-height: 1.2;
+}
+
+.liste-articles .ligne-article input[type='checkbox'] + .item-icone {
+  width: 36px;
+  height: 36px;
+  font-size: 18px;
+}
+
+.liste-articles .ligne-article .btn-quantite {
+  width: 28px;
+  height: 28px;
+}
+
+.liste-articles .ligne-article .quantite-selecteur .badge {
+  min-width: 26px;
+  padding: 4px 2px;
+}
+
+/* ==========================================================
+   PARTIE 4 : pages Connexion et Inscription
+   ========================================================== */
+.auth-hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow: hidden;
+  padding: 28px 24px 30px;
+  border-radius: 36px;
+  background: var(--hero);
+  color: var(--blanc);
+}
+
+.auth-hero::before {
+  content: '';
+  position: absolute;
+  top: -70px;
+  right: -60px;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.9;
+}
+
+.auth-hero > * {
+  position: relative;
   margin: 0;
 }
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
+.auth-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  margin-bottom: 26px;
+  border-radius: 24px;
+  background: var(--accent);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+  transform: rotate(-6deg);
 }
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+.auth-marque {
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+
+.auth-accroche {
+  font-size: 17px;
+  color: #d4d4d4;
+}
+
+.auth-marque {
+  font-size: 40px;
+}
+
+/* Petits fruits et légumes qui décorent le cercle clair en haut à droite */
+.auth-fruits {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  display: grid;
+  grid-template-columns: repeat(2, 40px);
+  gap: 8px;
+}
+
+.auth-fruits span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.7);
+  font-size: 22px;
+}
+
+.formulaire h1 {
+  font-size: 28px;
+}
+
+/* ---------- PALETTE (à remplacer pour changer de couleurs) ---------- */
+/* Palette « Matcha » : vert profond, crème, pistache */
+:root {
+  --fond-page: #f4f1e8;
+  --hero: #1f4d3a;
+  --encre: #17241c;
+  --gris: #66705f;
+  --accent: #cfe3a8;
+  --sur-accent: #17241c;
+  --accent-soutenu: #7fae4f;
+  --lueur: rgba(127, 174, 79, 0.35);
+  --tuile-1: #dcebc4;
+  --tuile-2: #f3e3c3;
+  --tuile-3: #f6d9cb;
+  --tuile-4: #d8e6e0;
+  --alerte-fond: #f3e3c3;
 }
