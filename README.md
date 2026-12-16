@@ -38,12 +38,12 @@ Cette appli ciblera les familles, mais principalement la personne du foyer qui f
 
 | Dans la V1 | Hors V1 (plus tard) |
 |---|---|
-| Création de liste de courses par catégories et sous-catégories | Ajout de personnes via l'utilisateur principal |
-| Possibilité de fixer un budget et d'en suivre la consommation | Gestion des droits pour chaque utilisateur |
-| Ajout de courses en direct par chaque personne du foyer | Alerte en cas d'ajout sur la liste par les utilisateurs |
-| Fonction de connexion | Comparaison de courses : suivi de 2 achats (statistiques / historique) |
-| Suppression des doublons et vérification de la liste (avec validation) | Alarme pour rappeler la liste (logo de rappel) |
-| | Application web compatible smartphone (hors connexion), puis application mobile pure |
+| Création de liste de courses par catégories et sous-catégories | Gestion des droits pour chaque utilisateur |
+| Possibilité de fixer un budget et d'en suivre la consommation | Alerte en cas d'ajout sur la liste par les utilisateurs |
+| Ajout de courses en direct par chaque personne du foyer | Comparaison de courses : suivi de 2 achats (statistiques / historique) |
+| Fonction de connexion | Alarme pour rappeler la liste (logo de rappel) |
+| Suppression des doublons et vérification de la liste (avec validation) | Application web compatible smartphone (hors connexion), puis application mobile pure |
+| Ajout d'un membre par l'organisateur, avec désactivation / réactivation | |
 
 ## Stack technique
 
@@ -275,7 +275,7 @@ Ces dépendances sont installées automatiquement par `npm install` (étape 2). 
 |---|---|---|
 | `react`, `react-dom` | principale | Construire l'interface |
 | `react-router-dom` | principale | Naviguer entre les pages |
-| `vite` | développement | Serveur de développement et compilation |
+| `vite` (≥ 8.4) | développement | Serveur de développement et compilation (version ≥ 8.4 : correctif de la faille du serveur de dev) |
 | `eslint` + plugins | développement | Vérifier la qualité du code |
 
 <details>
