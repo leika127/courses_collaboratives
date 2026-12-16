@@ -58,6 +58,24 @@ const Utilisateurs = () => {
     return;
   };
 
+  // Active ou désactive un membre, puis met à jour la liste affichée
+  const basculerStatut = async (membre) => {
+    try {
+      const membreMaj = await requete(`/api/users/${membre.id}`, {
+        method: 'PATCH',
+        body: JSON.stringify({ isActive: !membre.isActive }),
+      });
+      setMembres((liste) => {
+        return liste.map((m) => {
+          return m.id === membreMaj.id ? membreMaj : m;
+        });
+      });
+    } catch (error) {
+      setErreur(error.message);
+    }
+    return;
+  };
+
   return (
     <>
       <header className="entete-liste">
@@ -125,18 +143,38 @@ const Utilisateurs = () => {
 
       <section className="liste-articles">
         {membres.map((membre) => (
-          <div key={membre.id} className="ligne-article">
+          <div key={membre.id} className="ligne-article ligne-membre">
             <span className="avatar" aria-hidden="true">
               {membre.firstName.charAt(0).toUpperCase()}
             </span>
-            <div className="nom-article">
-              <strong>{membre.firstName}</strong>
-              <br />
-              <span className="texte-gris">{membre.email}</span>
+            <div className="membre-corps">
+              <div className="membre-entete">
+                <div className="nom-article">
+                  <strong>{membre.firstName}</strong>
+                  <br />
+                  <span className="texte-gris">{membre.email}</span>
+                </div>
+                <span className="badge">
+                  {membre.role === 'organizer' ? 'Organisateur' : 'Membre'}
+                </span>
+                {membre.isActive === false && (
+                  <span className="badge badge-inactif">Inactif</span>
+                )}
+              </div>
+              {estOrganisateur && membre.role === 'member' && (
+                <div className="membre-actions">
+                  <button
+                    type="button"
+                    className="bouton-petit"
+                    onClick={() => {
+                      return basculerStatut(membre);
+                    }}
+                  >
+                    {membre.isActive ? 'Désactiver' : 'Réactiver'}
+                  </button>
+                </div>
+              )}
             </div>
-            <span className="badge">
-              {membre.role === 'organizer' ? 'Organisateur' : 'Membre'}
-            </span>
           </div>
         ))}
       </section>

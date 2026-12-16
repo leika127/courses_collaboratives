@@ -8,6 +8,7 @@ const findByEmail = async (email) => {
             email,
             password_hash AS "passwordHash",
             role,
+            is_active AS "isActive",
             family_id AS "familyId"
      FROM User_app
      WHERE lower(email) = lower($1)`,
@@ -23,6 +24,7 @@ const findById = async (id) => {
             u.name AS "firstName",
             u.email,
             u.role,
+            u.is_active AS "isActive",
             u.family_id AS "familyId",
             f.name AS "familyName"
      FROM User_app u
@@ -39,6 +41,7 @@ const findAllByFamilyId = async (familyId) => {
             name AS "firstName",
             email,
             role,
+            is_active AS "isActive",
             date_created AS "dateCreated"
      FROM User_app
      WHERE family_id = $1
@@ -66,4 +69,21 @@ const create = async (
   return rows[0];
 };
 
-export const userModel = { findByEmail, findById, create, findAllByFamilyId };
+// Active ou désactive un compte, et renvoie la ligne mise à jour (SANS le hash)
+const setActive = async (id, isActive) => {
+  const { rows } = await pool.query(
+    `UPDATE User_app
+        SET is_active = $2
+      WHERE id = $1
+  RETURNING id,
+            name AS "firstName",
+            email,
+            role,
+            is_active AS "isActive",
+            family_id AS "familyId"`,
+    [id, isActive],
+  );
+  return rows[0] ?? null;
+};
+
+export const userModel = { findByEmail, findById, create, findAllByFamilyId, setActive };

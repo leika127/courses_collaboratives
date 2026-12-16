@@ -36,4 +36,24 @@ const ajouter = async (req, res) => {
   return res.status(201).json(membre);
 };
 
-export const userController = { list, ajouter };
+// PATCH /api/users/:id : l'organisateur active ou désactive un membre
+const changerStatut = async (req, res) => {
+  const id = Number(req.params.id);
+  if (!Number.isInteger(id) || id <= 0) {
+    throw httpError(400, 'Identifiant de membre invalide');
+  }
+
+  const { isActive } = req.body ?? {};
+  if (typeof isActive !== 'boolean') {
+    throw httpError(400, 'Le champ isActive (true/false) est obligatoire');
+  }
+
+  const membre = await userService.changerStatutMembre(
+    req.utilisateur.familyId,
+    id,
+    isActive,
+  );
+  return res.status(200).json(membre);
+};
+
+export const userController = { list, ajouter, changerStatut };
