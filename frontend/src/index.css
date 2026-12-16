@@ -1437,3 +1437,29 @@ button.suggestion-item {
   --tuile-4: #d8e6e0;
   --alerte-fond: #f3e3c3;
 }
+.champ-mot-de-passe {
+  position: relative;
+}
+
+.champ-mot-de-passe input {
+  padding-right: 52px;
+}
+
+.bouton-oeil {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  color: var(--gris);
+}
+
+.bouton-oeil:hover {
+  color: var(--encre);
+}
