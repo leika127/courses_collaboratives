@@ -11,6 +11,7 @@ const Utilisateurs = () => {
   const [email, setEmail] = useState('');
   const [motDePasse, setMotDePasse] = useState('');
   const [messageAjout, setMessageAjout] = useState('');
+  const [motDePasseVisible, setMotDePasseVisible] = useState(false);
   const [membres, setMembres] = useState([]);
   const [erreur, setErreur] = useState('');
   const [chargement, setChargement] = useState(true);
@@ -118,16 +119,64 @@ const Utilisateurs = () => {
           />
 
           <label htmlFor="mot-de-passe">Mot de passe provisoire</label>
-          <input
-            id="mot-de-passe"
-            type="password"
-            value={motDePasse}
-            onChange={(evenement) => {
-              return setMotDePasse(evenement.target.value);
-            }}
-            minLength={8}
-            required
-          />
+          <div className="champ-mot-de-passe">
+            <input
+              id="mot-de-passe"
+              type={motDePasseVisible ? 'text' : 'password'}
+              value={motDePasse}
+              onChange={(evenement) => {
+                return setMotDePasse(evenement.target.value);
+              }}
+              minLength={8}
+              required
+            />
+            <button
+              type="button"
+              className="bouton-oeil"
+              onClick={() => {
+                return setMotDePasseVisible(!motDePasseVisible);
+              }}
+              aria-label={
+                motDePasseVisible
+                  ? 'Masquer le mot de passe'
+                  : 'Afficher le mot de passe'
+              }
+            >
+              {motDePasseVisible ? (
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" />
+                  <line x1="1" y1="1" x2="23" y2="23" />
+                </svg>
+              ) : (
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+              )}
+            </button>
+          </div>
 
           {messageAjout !== '' && (
             <p className="texte-gris" role="status">
