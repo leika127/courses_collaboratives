@@ -1463,3 +1463,52 @@ button.suggestion-item {
 .bouton-oeil:hover {
   color: var(--encre);
 }
+
+.badge-inactif {
+  background: var(--alerte-fond);
+  color: var(--alerte-texte);
+}
+
+.bouton-petit {
+  padding: 6px 14px;
+  border-radius: var(--pilule);
+  border: 1px solid var(--filet);
+  background: var(--blanc);
+  color: var(--encre);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.bouton-petit:hover {
+  background: var(--filet);
+}
+
+.ligne-membre {
+  align-items: flex-start;
+}
+
+.membre-corps {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.membre-entete {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.membre-entete .nom-article {
+  flex: 1;
+  min-width: 0;
+}
+
+.membre-actions {
+  display: flex;
+  justify-content: flex-end;
+}

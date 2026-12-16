@@ -37,4 +37,20 @@ const ajouterMembre = async (familyId, { firstName, email, password }) => {
   }
 };
 
-export const userService = { listFamilyUsers, ajouterMembre };
+// Active ou désactive un membre de la famille (réservé à l'organisateur).
+// Règles : le membre doit appartenir à la famille, et seuls les comptes
+// "member" peuvent être désactivés (jamais un organisateur).
+const changerStatutMembre = async (familyId, membreId, actif) => {
+  const membre = await userModel.findById(membreId);
+
+  if (!membre || membre.familyId !== familyId) {
+    throw httpError(404, 'Membre introuvable dans votre famille');
+  }
+  if (membre.role !== 'member') {
+    throw httpError(403, 'Seuls les comptes « membre » peuvent être désactivés');
+  }
+
+  return await userModel.setActive(membreId, actif);
+};
+
+export const userService = { listFamilyUsers, ajouterMembre, changerStatutMembre };

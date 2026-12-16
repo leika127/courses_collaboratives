@@ -31,6 +31,9 @@ CREATE TABLE IF NOT EXISTS User_app (
 -- Sécurité Email unique (insensible à la casse)
 CREATE UNIQUE INDEX IF NOT EXISTS idx_user_app_email_lower ON User_app (LOWER(email));
 
+-- US 10.2 : activer/désactiver un compte (un compte inactif ne peut plus se connecter)
+ALTER TABLE User_app ADD COLUMN IF NOT EXISTS is_active BOOLEAN NOT NULL DEFAULT true;
+
 -- ---------- Articles ----------
 CREATE TABLE IF NOT EXISTS Item (
   id SERIAL PRIMARY KEY,
