@@ -11,3 +11,5 @@ userRouter.use(auth);
 userRouter.get('/', userController.list);
 // Ajout d'un membre : réservé à l'organisateur de la famille
 userRouter.post('/', organisateurSeulement, userController.ajouter);
+// Activer/désactiver un membre : réservé à l'organisateur de la famille
+userRouter.patch('/:id', organisateurSeulement, userController.changerStatut);

@@ -65,6 +65,14 @@ const login = async ({ email, password }) => {
     throw httpError(401, 'Email ou mot de passe incorrect');
   }
 
+  // Compte désactivé : identifiants corrects mais accès bloqué
+  if (!user.isActive) {
+    throw httpError(
+      403,
+      "Ce compte est désactivé. Contactez l'organisateur de votre famille.",
+    );
+  }
+
   // Le "badge" : ce qu'on met dedans sera lisible par le middleware auth
   const token = jwt.sign(
     { userId: user.id, role: user.role, familyId: user.familyId },
@@ -90,6 +98,10 @@ const getProfile = async (userId) => {
   // Le badge est valide, mais le compte a pu être supprimé depuis
   if (!user) {
     throw httpError(401, 'Session invalide');
+  }
+  // Compte désactivé entre-temps : on coupe l'accès
+  if (!user.isActive) {
+    throw httpError(403, 'Ce compte est désactivé.');
   }
   return user;
 };
