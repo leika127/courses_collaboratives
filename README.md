@@ -65,13 +65,14 @@ Installer ces outils avant de commencer :
 
 | Outil | Version minimale | Version testée | Vérifier l'installation |
 |---|---|---|---|
-| [Node.js](https://nodejs.org/) | 22.13 ou 24 et plus | 26.10.0 | `node -v` |
+| [Node.js](https://nodejs.org/) | 26.15.1 (branche 26) | 26.15.1 | `node -v` |
 | npm (fourni avec Node.js) | 10 | 11.19.1 | `npm -v` |
 | [Git](https://git-scm.com/) | 2.40 | 2.56.1 | `git --version` |
 | [Docker Desktop](https://www.docker.com/products/docker-desktop/) | Docker 24 + Compose v2 | Docker 29.9.3, Compose v5.7.0 | `docker --version` et `docker compose version` |
 | PostgreSQL | 18 (image Docker `postgres:18`) | 18 | aucune installation : fourni par Docker |
 
-> Le minimum de Node.js vient des dépendances du projet (concurrently 10, ESLint 10 et Vite 8).
+> Node.js est fixé à la branche **26.15.1+** (`^26.15.1`) : la 26.15.0 contient une
+> faille critique dans `JSON.parse` (CVE-2026-143945), corrigée en 26.15.1.
 > Python n'est pas nécessaire.
 
 Docker Desktop doit être **lancé** (icône active) avant de démarrer la base de données.
