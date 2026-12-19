@@ -355,7 +355,7 @@ courses_collaboratives/
 Un workflow GitHub Actions (`.github/workflows/ci.yml`) se lance automatiquement sur **chaque pull request** et sur **chaque push vers `main`**. Il exécute, dans l'ordre :
 
 1. récupération du code (`checkout`) ;
-2. installation de Node.js 24 avec cache npm ;
+2. installation de Node.js 26.15.1 avec cache npm ;
 3. `npm ci` (installation des dépendances de la racine) ;
 4. `npm run lint` ;
 5. `npm run test`.
